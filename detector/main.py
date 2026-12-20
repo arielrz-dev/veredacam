@@ -8,6 +8,7 @@ import logging
 import os
 from pathlib import Path
 import re
+import sys
 import threading
 import time
 import urllib.error
@@ -27,10 +28,22 @@ logging.basicConfig(
 )
 log = logging.getLogger("veredacam.detector")
 
-ROOT = Path(__file__).resolve().parent.parent
+def resolve_default_model_path() -> Path:
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        for candidate in (
+            exe_dir / "models" / "yolox_tiny.onnx",
+            exe_dir.parent / "models" / "yolox_tiny.onnx",
+        ):
+            if candidate.exists():
+                return candidate
+        return exe_dir.parent / "models" / "yolox_tiny.onnx"
+    return Path(__file__).resolve().parent / "models" / "yolox_tiny.onnx"
+
+
 SERVER_URL = os.environ.get("VEREDACAM_SERVER_URL", "http://127.0.0.1:8080").rstrip("/")
 DETECTOR_SECRET = os.environ.get("VEREDACAM_DETECTOR_SECRET", "dev-local-detector-secret")
-MODEL_PATH = Path(os.environ.get("VEREDACAM_MODEL_PATH", str(ROOT / "detector" / "models" / "yolox_tiny.onnx")))
+MODEL_PATH = Path(os.environ.get("VEREDACAM_MODEL_PATH", str(resolve_default_model_path())))
 
 
 def safe_folder_name(name: str) -> str:
