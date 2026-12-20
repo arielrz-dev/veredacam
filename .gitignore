@@ -1,0 +1,43 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+local.properties
+
+# Runtime data and logs (root only)
+/data/
+/logs/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Android / Gradle
+android-camera/.gradle/
+android-camera/build/
+android-camera/*/build/
+android-camera/.idea/
+*.iml
+*.apk
+*.aab
+
+# Go
+server/bin/
+*.exe
+
+# Python
+detector/.venv/
+detector/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded binaries and ML model weights
+deploy/bin/
+detector/models/*.onnx
+
+# OS
+.DS_Store
+Thumbs.db
