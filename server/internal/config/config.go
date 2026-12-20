@@ -3,6 +3,7 @@ package config
 import (
 	"net"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -25,7 +26,7 @@ type Config struct {
 func Load() Config {
 	listen := envOr("VEREDACAM_ADDR", ":8080")
 	dataDir := envOr("VEREDACAM_DATA_DIR", "../data")
-	recordingsDir := envOr("VEREDACAM_RECORDINGS_DIR", `C:\Users\Home\Desktop\grabaciones_camara_v1`)
+	recordingsDir := envOr("VEREDACAM_RECORDINGS_DIR", defaultRecordingsDir())
 	ownerPass := envOr("VEREDACAM_OWNER_PASSWORD", "veredacam1234")
 	rtspHost := envOr("VEREDACAM_MEDIAMTX_RTSP_HOST", detectPrimaryLANIP())
 	rtspPort := envOr("VEREDACAM_MEDIAMTX_RTSP_PORT", "8554")
@@ -77,6 +78,13 @@ func envOr(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+func defaultRecordingsDir() string {
+	if home, err := os.UserHomeDir(); err == nil && home != "" {
+		return filepath.Join(home, "Desktop", "grabaciones_camara_v1")
+	}
+	return "../data/recordings"
 }
 
 // detectPrimaryLANIP picks the real home LAN IPv4 (skipping VPN/VMware/Docker/WSL adapters).
