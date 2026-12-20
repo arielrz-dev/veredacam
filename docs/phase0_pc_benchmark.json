@@ -1,0 +1,219 @@
+{
+  "latency": [
+    {
+      "model": "yolox_nano.onnx",
+      "input_shape": [
+        1,
+        3,
+        416,
+        416
+      ],
+      "threads": 2,
+      "mean_ms": 15.29,
+      "p50_ms": 15.71,
+      "p95_ms": 17.41,
+      "max_fps": 65.4
+    },
+    {
+      "model": "yolox_nano.onnx",
+      "input_shape": [
+        1,
+        3,
+        416,
+        416
+      ],
+      "threads": 4,
+      "mean_ms": 16.76,
+      "p50_ms": 11.59,
+      "p95_ms": 44.5,
+      "max_fps": 59.7
+    },
+    {
+      "model": "yolox_tiny.onnx",
+      "input_shape": [
+        1,
+        3,
+        416,
+        416
+      ],
+      "threads": 2,
+      "mean_ms": 43.86,
+      "p50_ms": 40.92,
+      "p95_ms": 55.84,
+      "max_fps": 22.8
+    },
+    {
+      "model": "yolox_tiny.onnx",
+      "input_shape": [
+        1,
+        3,
+        416,
+        416
+      ],
+      "threads": 4,
+      "mean_ms": 25.44,
+      "p50_ms": 25.15,
+      "p95_ms": 26.72,
+      "max_fps": 39.3
+    }
+  ],
+  "e2e": [
+    {
+      "cams": 2,
+      "model": "yolox_nano.onnx",
+      "target_det_fps": 4.0,
+      "threads": 2,
+      "whep_check": {
+        "url": "http://127.0.0.1:8889/cam/cam1/whep",
+        "status": 204,
+        "allow": ""
+      },
+      "mediamtx_cpu_pct": 0.38,
+      "mediamtx_ram_mb": 30.5,
+      "detector_cpu_pct": 11.73,
+      "detector_ram_mb": 140.5,
+      "total_pc_prod_cpu_pct": 12.11,
+      "total_pc_prod_ram_mb": 171.0,
+      "infer_mean_ms": 15.0,
+      "infer_p95_ms": 21.32,
+      "per_cam": {
+        "cam1": {
+          "decoded_fps": 13.1,
+          "inferred_fps": 2.98
+        },
+        "cam2": {
+          "decoded_fps": 13.1,
+          "inferred_fps": 2.98
+        }
+      }
+    },
+    {
+      "cams": 3,
+      "model": "yolox_nano.onnx",
+      "target_det_fps": 4.0,
+      "threads": 2,
+      "whep_check": {
+        "url": "http://127.0.0.1:8889/cam/cam1/whep",
+        "status": 204,
+        "allow": ""
+      },
+      "mediamtx_cpu_pct": 0.64,
+      "mediamtx_ram_mb": 31.4,
+      "detector_cpu_pct": 18.37,
+      "detector_ram_mb": 166.6,
+      "total_pc_prod_cpu_pct": 19.01,
+      "total_pc_prod_ram_mb": 198.0,
+      "infer_mean_ms": 17.67,
+      "infer_p95_ms": 26.13,
+      "per_cam": {
+        "cam1": {
+          "decoded_fps": 13.2,
+          "inferred_fps": 2.99
+        },
+        "cam2": {
+          "decoded_fps": 13.2,
+          "inferred_fps": 2.99
+        },
+        "cam3": {
+          "decoded_fps": 13.1,
+          "inferred_fps": 2.93
+        }
+      }
+    },
+    {
+      "cams": 2,
+      "model": "yolox_tiny.onnx",
+      "target_det_fps": 4.0,
+      "threads": 2,
+      "whep_check": {
+        "url": "http://127.0.0.1:8889/cam/cam1/whep",
+        "status": 204,
+        "allow": ""
+      },
+      "mediamtx_cpu_pct": 0.37,
+      "mediamtx_ram_mb": 30.3,
+      "detector_cpu_pct": 19.52,
+      "detector_ram_mb": 162.8,
+      "total_pc_prod_cpu_pct": 19.89,
+      "total_pc_prod_ram_mb": 193.1,
+      "infer_mean_ms": 63.18,
+      "infer_p95_ms": 86.42,
+      "per_cam": {
+        "cam1": {
+          "decoded_fps": 13.2,
+          "inferred_fps": 2.98
+        },
+        "cam2": {
+          "decoded_fps": 13.3,
+          "inferred_fps": 2.98
+        }
+      }
+    },
+    {
+      "cams": 3,
+      "model": "yolox_tiny.onnx",
+      "target_det_fps": 4.0,
+      "threads": 2,
+      "whep_check": {
+        "url": "http://127.0.0.1:8889/cam/cam1/whep",
+        "status": 204,
+        "allow": ""
+      },
+      "mediamtx_cpu_pct": 0.9,
+      "mediamtx_ram_mb": 31.4,
+      "detector_cpu_pct": 26.63,
+      "detector_ram_mb": 186.4,
+      "total_pc_prod_cpu_pct": 27.54,
+      "total_pc_prod_ram_mb": 217.7,
+      "infer_mean_ms": 67.12,
+      "infer_p95_ms": 105.13,
+      "per_cam": {
+        "cam1": {
+          "decoded_fps": 13.0,
+          "inferred_fps": 2.92
+        },
+        "cam2": {
+          "decoded_fps": 13.1,
+          "inferred_fps": 2.92
+        },
+        "cam3": {
+          "decoded_fps": 13.0,
+          "inferred_fps": 2.92
+        }
+      }
+    },
+    {
+      "cams": 3,
+      "model": "motion_gate_only",
+      "target_det_fps": 4.0,
+      "threads": 2,
+      "whep_check": {
+        "url": "http://127.0.0.1:8889/cam/cam1/whep",
+        "status": 204,
+        "allow": ""
+      },
+      "mediamtx_cpu_pct": 0.29,
+      "mediamtx_ram_mb": 31.4,
+      "detector_cpu_pct": 1.41,
+      "detector_ram_mb": 146.0,
+      "total_pc_prod_cpu_pct": 1.7,
+      "total_pc_prod_ram_mb": 177.4,
+      "infer_mean_ms": 0.0,
+      "infer_p95_ms": 0.0,
+      "per_cam": {
+        "cam1": {
+          "decoded_fps": 13.2,
+          "inferred_fps": 0.0
+        },
+        "cam2": {
+          "decoded_fps": 13.2,
+          "inferred_fps": 0.0
+        },
+        "cam3": {
+          "decoded_fps": 13.2,
+          "inferred_fps": 0.0
+        }
+      }
+    }
+  ]
+}
