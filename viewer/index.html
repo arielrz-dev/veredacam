@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veredacam · Monitor en vivo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <section id="login-view" class="login-view hidden">
+    <div class="login-card">
+      <h1>Veredacam</h1>
+      <p class="subtitle">Monitor local multicámara</p>
+      <form id="login-form">
+        <label for="password-input">Contraseña</label>
+        <input id="password-input" type="password" autocomplete="current-password" required autofocus />
+        <button type="submit" class="btn btn-primary full">Ingresar</button>
+        <p id="login-error" class="error-text"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Monitor View -->
+  <div id="app-view" class="app-view hidden">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand">veredacam</span>
+        <span id="online-badge" class="badge">0/0 en línea</span>
+        <nav class="nav-tabs">
+          <button id="tab-live" class="tab-btn active">En vivo</button>
+          <button id="tab-events" class="tab-btn">
+            Grabaciones <span id="events-unread" class="unread-dot hidden">0</span>
+          </button>
+        </nav>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-pair" class="btn btn-primary">+ Emparejar cámara</button>
+        <button id="btn-logout" class="btn btn-ghost">Salir</button>
+      </div>
+    </header>
+
+    <!-- Live Multi-Cam Grid -->
+    <main id="live-pane" class="pane">
+      <div id="camera-grid" class="camera-grid grid-1"></div>
+      <section id="empty-state" class="empty-state hidden">
+        <h2>Todavía no hay cámaras emparejadas</h2>
+        <p>Hacé clic en <strong>+ Emparejar cámara</strong> para generar un código de 6 caracteres e ingresarlo en la app Android.</p>
+      </section>
+      <div id="alert-toast" class="alert-toast hidden"></div>
+    </main>
+
+    <!-- Events / Recordings Pane -->
+    <section id="events-pane" class="events-pane hidden">
+      <div class="events-toolbar">
+        <div class="events-filters">
+          <select id="events-cam-filter" class="select">
+            <option value="">Todas las cámaras</option>
+          </select>
+          <button id="btn-refresh-events" class="btn btn-ghost">↻ Actualizar</button>
+        </div>
+        <div id="recordings-path-label" class="recordings-path"></div>
+      </div>
+      <div id="events-grid" class="events-grid"></div>
+      <div id="events-empty" class="empty-state hidden">
+        <h2>Sin grabaciones todavía</h2>
+        <p>Cuando el detector vea una persona entrando en la zona de interés, el clip <code>.mp4</code> con sonido aparecerá acá y en el Escritorio.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pairing Modal -->
+  <div id="pair-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Emparejar nueva cámara</h3>
+        <button id="btn-close-pair" class="icon-btn" title="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc">Abrí la app <strong>Veredacam</strong> en el celular y escaneá este QR (o ingresá los datos manualmente):</p>
+      <div class="pair-box">
+        <div class="qr-wrap">
+          <img id="pair-qr-img" class="qr-img hidden" alt="QR de emparejamiento" />
+        </div>
+        <div class="pair-label">Servidor PC</div>
+        <div id="pair-server-url" class="pair-url">-</div>
+        <div class="pair-label">Código (válido 10 min)</div>
+        <div id="pair-code-value" class="pair-code">------</div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-new-code" class="btn btn-ghost">Generar otro código</button>
+        <button id="btn-done-pair" class="btn btn-primary">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Clip Player Modal -->
+  <div id="clip-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="clip-modal-title">Grabación</h3>
+        <button id="btn-close-clip" class="icon-btn" title="Cerrar">✕</button>
+      </div>
+      <div id="clip-player-wrap" class="clip-player-wrap"></div>
+      <div class="modal-footer between">
+        <span id="clip-modal-meta" class="cam-meta"></span>
+        <div class="topbar-actions">
+          <a id="clip-download-link" class="btn btn-ghost" download>Descargar</a>
+          <button id="btn-delete-clip" class="btn btn-danger">Borrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# MediaMTX Phase 1 local LAN configuration (zero transcoding + HTTP auth via Go server)
+logLevel: info
+logDestinations: [stdout]
+
+# Delegate publish/read authorization to local Go control server on loopback
+authMethod: http
+authHTTPAddress: http://127.0.0.1:8080/internal/mediamtx-auth
+
+# RTSP server (TCP interleaved for reliable LAN ingest and loopback detector read)
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+# WebRTC server (WHEP consumed through Go server authenticated proxy on loopback)
+webrtc: yes
+webrtcAddress: 127.0.0.1:8889
+webrtcAllowOrigins: ['*']
+webrtcLocalUDPAddress: :8189
+
+# Disable unused protocols
+rtmp: no
+hls: no
+srt: no
+
+paths:
+  all:
+    source: publisher
