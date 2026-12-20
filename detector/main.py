@@ -311,7 +311,8 @@ def main() -> None:
     while True:
         cfg = fetch_detector_config()
         if cfg is not None:
-            rec_dir = Path(cfg.get("recordingsDir") or r"C:\Users\Home\Desktop\grabaciones_camara_v1")
+            default_rec = Path.home() / "Desktop" / "grabaciones_camara_v1"
+            rec_dir = Path(cfg.get("recordingsDir") or default_rec)
             rec_dir.mkdir(parents=True, exist_ok=True)
             cams = cfg.get("cameras") or []
             active_ids: set[str] = set()
