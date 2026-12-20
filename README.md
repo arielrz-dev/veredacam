@@ -126,8 +126,22 @@ veredacam/
 ├── detector/         # Python 3.13, ONNX Runtime CPU (YOLOX Apache-2.0), PyAV pre-buffer MP4 remuxer
 ├── viewer/           # HTML/CSS/JS vanilla (grilla adaptable WebRTC/WHEP, controles remotos, editor ROI)
 ├── deploy/           # MediaMTX config, scripts Windows (1-clic, firewall LAN, Tailscale, autostart)
-└── docs/             # Plan de arquitectura (PLAN.md), benchmarks (FASE0.md) y guía remota (ACCESO_REMOTO.md)
+└── docs/             # Documentación de entrega (SAD, ADR, UML/ER, API, manual, benchmarks)
 ```
+
+### Documentación técnica de entrega
+
+El paquete completo de documentación formal del proyecto (estándares **arc42**, **C4**, **UML 2.5** y **ADR**) se encuentra en `docs/`:
+
+| Documento | Contenido |
+| --- | --- |
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Documento de Arquitectura de Software (SAD): requisitos RF/RNF, vistas C4 (Contexto, Contenedores, Componentes), despliegue y modelo de seguridad. |
+| [docs/ADR.md](docs/ADR.md) | 8 Architecture Decision Records justificando cada elección tecnológica y las alternativas descartadas. |
+| [docs/DIAGRAMAS.md](docs/DIAGRAMAS.md) | Diagrama Entidad-Relación (SQLite), 4 diagramas de secuencia, 4 diagramas de clases por subsistema y máquina de estados Android. |
+| [docs/API_Y_PROTOCOLOS.md](docs/API_Y_PROTOCOLOS.md) | Especificación completa de endpoints REST, proxy WHEP, WebSockets (`/ws/camera`, `/ws/viewer`), hooks internos y políticas de seguridad. |
+| [docs/MANUAL_OPERACION_Y_PRUEBAS.md](docs/MANUAL_OPERACION_Y_PRUEBAS.md) | Manual de instalación y operación 24/7 (Samsung/TCL), reporte de pruebas verificadas y matriz de trazabilidad de requisitos. |
+| [docs/FASE0.md](docs/FASE0.md) | Benchmarks reales medidos sobre PC (i5-7600 + RX 6400) y celulares Android antiguos. |
+| [docs/ACCESO_REMOTO.md](docs/ACCESO_REMOTO.md) | Guía paso a paso para acceso remoto cifrado desde 4G/5G con Tailscale sin abrir puertos en el router. |
 
 ---
 
