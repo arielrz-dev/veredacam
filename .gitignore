@@ -5,6 +5,7 @@
 *.jks
 *.keystore
 local.properties
+keystore.properties
 
 # Runtime data and logs (root only)
 /data/
@@ -30,13 +31,17 @@ server/bin/
 # Python
 detector/.venv/
 detector/venv/
+detector/build/
+detector/dist/
+detector/*.spec
 **/__pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Downloaded binaries and ML model weights
+# Downloaded binaries, release bundles, and ML model weights
 deploy/bin/
 detector/models/*.onnx
+release/
 
 # OS
 .DS_Store

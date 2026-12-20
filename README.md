@@ -34,26 +34,29 @@ En lugar de comprar cámaras IP o pagar mensualidades en la nube, **Veredacam** 
 
 ---
 
+## Descarga directa (sin instalar Go ni Python)
+
+Descargá los dos instaladores listos para usar desde **[GitHub Releases](https://github.com/arielrz-dev/veredacam/releases/latest)**:
+
+1. **En tu PC (Windows):** bajá **`Veredacam-Windows-v1.1.0.zip`**, descomprimilo en una carpeta fija (por ejemplo `C:\Veredacam`) y hacé doble clic en **`1_Configurar_y_Crear_Acceso_Directo.bat`**.
+2. **En tus celulares Android viejos (8.0+):** bajá e instalá **`Veredacam-Android-v1.1.0.apk`**, abrí el monitor desde el ícono **Veredacam** de tu PC, tocá **`+ Emparejar cámara`** y escaneá el **código QR** desde el celular.
+
+---
+
 ## Cómo empezar paso a paso (uso diario)
 
 1. **Preparar los celulares viejos (recomendado):**
    - Activar **Modo Avión + Wi-Fi** (apaga el módem celular y baja la temperatura).
    - Excluir **Veredacam** del ahorro de batería y usar un cargador lento (`5V / 1A`) sin funda para cuidar la batería.
-2. **Asegurar la PC (una sola vez):**
-   - Cambiar la contraseña inicial (`veredacam1234`) por una clave propia de 12+ caracteres:
-     ```powershell
-     .\server\bin\veredacam-server.exe --reset-password "TuClaveSeguraDe12Caracteres"
-     ```
-   - Ejecutar `deploy\setup-firewall.ps1` (como Administrador) para permitir conexiones **únicamente dentro de tu Wi-Fi doméstico**.
+2. **Configuración inicial en la PC (una sola vez):**
+   - Ejecutá **`1_Configurar_y_Crear_Acceso_Directo.bat`**: te pide elegir tu contraseña personal, crea el acceso directo **Veredacam** en tu Escritorio y configura el Firewall de Windows **únicamente para tu Wi-Fi doméstico**.
 3. **Abrir el monitor en 1 clic:**
-   - Doble clic en el acceso directo **Veredacam** del Escritorio (o `deploy\start-veredacam.ps1`). Se abre como ventana de aplicación limpia.
+   - Doble clic en el acceso directo **Veredacam** del Escritorio (o `Iniciar_Veredacam.bat`). Se abre como ventana de aplicación limpia.
 4. **Conectar cada celular por QR:**
    - En el monitor hacé clic en **`+ Emparejar cámara`**.
    - En la app del celular tocá **`Escanear QR desde la PC`**, apuntá al código y luego tocá **`Iniciar cámara`** (después podés apagar la pantalla).
 5. **Marcar tu zona de vigilancia:**
    - Tocá **`⬚ Zona`** en la cámara, arrastrá el rectángulo sobre el área que querés vigilar y guardá. Cada persona que entre en esa zona generará automáticamente un video `.mp4` en **`Escritorio\grabaciones_camara_v1`** y en la pestaña **Grabaciones**.
-
-*(Opcional: ejecutá `deploy\install-autostart.ps1` si querés que el sistema arranque solo cada vez que encendés la PC).*
 
 ---
 
