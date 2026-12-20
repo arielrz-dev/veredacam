@@ -4,6 +4,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $logDir = Join-Path $root 'logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 
+$defaultRecordingsDir = Join-Path ([Environment]::GetFolderPath('Desktop')) 'grabaciones_camara_v1'
 # Auto-create deploy/.env with random 32-byte detector secret on first run and lock NTFS ACL
 $envFile = Join-Path $PSScriptRoot '.env'
 if (-not (Test-Path $envFile)) {
@@ -14,7 +15,7 @@ if (-not (Test-Path $envFile)) {
   @"
 VEREDACAM_ADDR=:8080
 VEREDACAM_DATA_DIR=$(Join-Path $root 'data')
-VEREDACAM_RECORDINGS_DIR=C:\Users\Home\Desktop\grabaciones_camara_v1
+VEREDACAM_RECORDINGS_DIR=$defaultRecordingsDir
 VEREDACAM_MEDIAMTX_RTSP_PORT=8554
 VEREDACAM_MEDIAMTX_WHEP_URL=http://127.0.0.1:8889
 VEREDACAM_DETECTOR_SECRET=$secretHex
@@ -39,7 +40,7 @@ Get-Content $envFile | ForEach-Object {
 }
 
 if (-not $env:VEREDACAM_DATA_DIR) { $env:VEREDACAM_DATA_DIR = Join-Path $root 'data' }
-if (-not $env:VEREDACAM_RECORDINGS_DIR) { $env:VEREDACAM_RECORDINGS_DIR = 'C:\Users\Home\Desktop\grabaciones_camara_v1' }
+if (-not $env:VEREDACAM_RECORDINGS_DIR) { $env:VEREDACAM_RECORDINGS_DIR = $defaultRecordingsDir }
 if (-not $env:VEREDACAM_SERVER_URL) { $env:VEREDACAM_SERVER_URL = 'http://127.0.0.1:8080' }
 
 $serverExe = Join-Path $root 'server\bin\veredacam-server.exe'
